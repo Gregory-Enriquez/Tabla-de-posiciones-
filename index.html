@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Campeonato de Fútbol - Tabla de Posiciones</title>
+  <link rel="stylesheet" href="styles.css?v=1.3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="league-header">
+      <div class="league-title">2do Campeonato Futsala Juventud de Todos los Tiempos, Macuelizo</div>
+      <div class="league-subtitle">Temporada 2024 - Campeonato Oficial</div>
+    </div>
+    
+    <div class="header">
+      <div>
+        <div class="title">Tabla de Posiciones</div>
+        <div class="subtitle">Partidos y estadísticas (orden automático por PTS, DG, GF)</div>
+      </div>
+      <div class="controls">
+        <select id="presetSelect" aria-label="Cargar equipos">
+          <option value="custom">Mis equipos</option>
+        </select>
+        <select id="fechaFilter" title="Filtrar por fecha">
+          <option value="todas">Todas las fechas</option>
+          <option value="1">Fecha 1</option>
+          <option value="2">Fecha 2</option>
+          <option value="3">Fecha 3</option>
+          <option value="4">Fecha 4</option>
+          <option value="5">Fecha 5</option>
+          <option value="6">Fecha 6</option>
+          <option value="7">Fecha 7</option>
+          <option value="8">Fecha 8</option>
+          <option value="9">Fecha 9</option>
+          <option value="10">Fecha 10</option>
+        </select>
+        <label class="subtitle" style="display:inline-flex;align-items:center;gap:6px">
+          <input type="checkbox" id="chkFilterTable" /> Filtrar tabla por fecha
+        </label>
+        <button id="shuffleBtn" class="btn-accent" title="Reordenar fixtures aleatoriamente">Aleatorizar partidos</button>
+        <button id="resetBtn" class="btn-danger" title="Borrar marcadores">Reiniciar resultados</button>
+        <button id="clearMatchesBtn" class="btn-danger" title="Eliminar todos los partidos">Limpiar partidos</button>
+        <button id="exportHtmlBtn" title="Exportar HTML autónomo">Exportar HTML</button>
+        <button id="exportCsvTablaBtn" title="Exportar CSV de la tabla">CSV Tabla</button>
+        <button id="exportCsvPartidosBtn" title="Exportar CSV de partidos">CSV Partidos</button>
+        <button id="exportImgTablaBtn" title="Exportar tabla como imagen">IMG Tabla</button>
+        <button id="exportImgPartidosBtn" title="Exportar partidos como imagen">IMG Partidos</button>
+        <button id="updateHeaderBtn" title="Actualizar encabezado" style="background: #22c55e; color: white; border-color: #22c55e;">Actualizar Encabezado</button>
+      </div>
+
+      <details id="teamEditor" class="team-editor">
+        <summary>Editar equipos (9)</summary>
+        <div id="teamGrid" class="team-grid"></div>
+        <div class="team-actions">
+          <button id="applyTeamsBtn" class="btn-accent">Aplicar equipos</button>
+          <button id="fillDemoBtn">Llenar ejemplo</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Partidos a disputarse</h2>
+        <div class="section">
+          <div class="controls creator" style="margin-top:0">
+            <select id="addFecha">
+              <option value="1">Fecha 1</option>
+              <option value="2">Fecha 2</option>
+              <option value="3">Fecha 3</option>
+              <option value="4">Fecha 4</option>
+              <option value="5">Fecha 5</option>
+              <option value="6">Fecha 6</option>
+              <option value="7">Fecha 7</option>
+              <option value="8">Fecha 8</option>
+              <option value="9">Fecha 9</option>
+              <option value="10">Fecha 10</option>
+            </select>
+            <select id="addHome"></select>
+            <span class="vs">vs</span>
+            <select id="addAway"></select>
+            <input id="addHora" class="time" type="time" value="19:00" />
+            <button id="addMatchBtn" class="btn-accent">Agregar partido</button>
+          </div>
+          <div id="matches" class="match-list" role="list"></div>
+          <div class="footer-note">Ingrese los goles de cada equipo. La tabla se actualiza automáticamente.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="standings-header">
+          <h2>Tabla de posiciones</h2>
+          <div class="standings-filter">
+            <label class="subtitle">Estadísticas hasta:</label>
+            <select id="standingsFilter">
+              <option value="general">Tabla General</option>
+              <option value="1">Hasta Fecha 1</option>
+              <option value="2">Hasta Fecha 2</option>
+              <option value="3">Hasta Fecha 3</option>
+              <option value="4">Hasta Fecha 4</option>
+              <option value="5">Hasta Fecha 5</option>
+              <option value="6">Hasta Fecha 6</option>
+              <option value="7">Hasta Fecha 7</option>
+              <option value="8">Hasta Fecha 8</option>
+              <option value="9">Hasta Fecha 9</option>
+              <option value="10">Hasta Fecha 10</option>
+            </select>
+          </div>
+        </div>
+        <div class="section">
+          <div class="table-header-info">
+            <div class="table-header-title" id="tableHeaderTitle">2do Campeonato Futsala Juventud de Todos los Tiempos, Macuelizo</div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th class="rank">#</th>
+                <th>Equipo</th>
+                <th>PJ</th>
+                <th>PG</th>
+                <th>PE</th>
+                <th>PP</th>
+                <th>GF</th>
+                <th>GC</th>
+                <th>DG</th>
+                <th>PTS</th>
+              </tr>
+            </thead>
+            <tbody id="standings"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js?v=1.4"></script>
+  <!--
+    Instrucciones rápidas:
+    - Edite resultados en los campos de goles. Se recomputa PJ, PG, PP, GF, GC, DG y PTS.
+    - Orden automático por: PTS, luego DG y luego GF.
+    - Botones para aleatorizar el orden de los partidos y reiniciar marcadores.
+    - Selector con un demo de nombres de equipos.
+  -->
+</body>
+<!-- Hecho con cariño ⚽ -->
+</html>
